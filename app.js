@@ -636,6 +636,7 @@ function renderSelect(key, label, items, val) {
   `;
 }
 
+var TAP_HINT = {"mn":"👇 Дарж дэлгэрэнгүй шалгана уу","ko":"👇 항목을 눌러서 확인하세요","en":"👇 Tap each tab to check","vi":"👇 Chạm từng mục để xem","ru":"👇 Нажмите на раздел, чтобы проверить","my":"👇 အသေးစိတ် ကြည့်ရန် နှိပ်ပါ","bn":"👇 দেখতে প্রতিটি ট্যাবে ট্যাপ করুন","uz":"👇 Tekshirish uchun boʻlimga bosing","ur":"👇 دیکھنے کے لیے ہر ٹیب پر ٹیپ کریں","th":"👇 แตะแต่ละหัวข้อเพื่อตรวจสอบ","km":"👇 ចុចលើផ្នែកនីមួយៗដើម្បីពិនិត្យ","tl":"👇 Pindutin ang bawat tab para tingnan"};
 function render() {
   const u = UI[state.lang] || UI.en;
   const c = CONTENT[state.lang] || CONTENT.en;
@@ -802,12 +803,14 @@ function render() {
   document.getElementById("app").innerHTML = `
     <div class="topbar">
       <a class="fb-badge" href="${fbUrl}" target="_blank" rel="noopener">📘 ${u.badge}</a>
+      <div class="lang-hint">Tap a flag to change language 👇</div>
       <div class="lang-switch">${langBtns}</div>
     </div>
     <div class="hero">
       <h1>${u.heroTitle}</h1>
       <p>${u.heroSub}</p>
     </div>
+    <div class="tap-hint">${TAP_HINT[state.lang] || TAP_HINT.en}</div>
     <div class="tabs" style="grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px;">${tabBtns}</div>
     ${body}
     <div style="background:#fff;border-radius:14px;padding:15px 16px;margin-top:14px;box-shadow:0 2px 8px rgba(0,0,0,0.04);border-top:3px solid #0b57d0;">
